@@ -2,7 +2,7 @@
 # D2C Customer Retention, RFM Segmentation & RTO Analytics
 
 **Tech Stack:** Python (`pandas`), MySQL (Window Functions & CTEs), Google Looker Studio  
-**Live Interactive Dashboard:** [View Dashboard on Looker Studio] https://datastudio.google.com/reporting/eb80db57-84f6-4d69-ba2f-d0f3f0e016af
+**Live Interactive Dashboard:** [View Dashboard on Looker Studio] (https://datastudio.google.com/reporting/eb80db57-84f6-4d69-ba2f-d0f3f0e016af)
 
 ---
 

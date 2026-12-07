@@ -1,1 +1,43 @@
-# d2c-customer-retention-rto-analytics
+
+# D2C Customer Retention, RFM Segmentation & RTO Analytics
+
+**Tech Stack:** Python (`pandas`), MySQL (Window Functions & CTEs), Google Looker Studio  
+**Live Interactive Dashboard:** [View Dashboard on Looker Studio] https://datastudio.google.com/reporting/eb80db57-84f6-4d69-ba2f-d0f3f0e016af
+
+---
+
+## 1. Business Problem
+Indian Direct-to-Consumer (D2C) and e-commerce brands frequently lose margin to two core challenges:
+1. **High Single-Order Churn & Discount Dependency:** Acquiring customers through heavy discounts who never return for a second purchase.
+2. **Return-to-Origin (RTO) & Cancellation Leakage:** High return and cancellation rates across payment methods and city tiers.
+
+This project analyzes **4,200 Indian retail & e-commerce orders** (₹264.27M total revenue across 3,782 active customers) to identify churn drivers, segment buyers using **RFM (Recency, Frequency, Monetary) analysis**, and pinpoint RTO leakage.
+
+---
+
+## 2. Project Pipeline
+1. **Data Cleaning & Standardization (`Python / pandas`):**
+   - Removed duplicate `order_id` records and standardized mixed date formats into `YYYY-MM-DD`.
+   - Normalized categorical casing (`order_status`, `gender`), handled missing numeric fields, and filtered extreme age/quantity outliers prior to database ingestion.
+2. **SQL Cohort, LTV & RTO Analysis (`MySQL`):**
+   - Used `ROW_NUMBER()`, `LAG()`, `RANK()`, and `DATEDIFF()` window functions to measure repeat purchase rates, Customer Lifetime Value (LTV), and days between 1st and 2nd orders.
+   - Mapped Indian cities into **Tier-1, Tier-2, and Tier-3** markets to compare RTO % across **COD vs. Prepaid** orders.
+3. **Customer Segmentation (`Python`):**
+   - Scored active customers on Recency and Monetary value to classify buyers into *Champions*, *Loyal Customers*, *At-Risk Repeaters*, *One-Time Discount Hunters* (≥25% discount), and *One-Time Regulars*.
+4. **Executive BI Reporting (`Google Looker Studio`):**
+   - Built a 2-page interactive dashboard with `City Tier` and `Product Category` filters.
+
+---
+
+## 3. Key Findings & Business Recommendations
+* **98.1% Single-Order Churn:** Out of 3,782 active customers, only **1.88% (71 buyers)** placed a repeat order (*44 Champions*, *19 At-Risk Repeaters*, *8 Loyal Customers*).
+* **37.4% Discount-Hunter Dependency:** **1,416 customers** purchased only once at a **≥ 25% discount**, indicating low organic retention from deep discounting.
+  * *Recommendation:* Shift acquisition budgets from flat site-wide discounts toward 2nd-order loyalty credits and automated Day-30 win-back campaigns for *At-Risk Repeaters*.
+* **22.81% Overall RTO Rate:** Tier-1 (**24.25% Prepaid / 23.22% COD**) and Tier-3 (**23.05% Prepaid / 21.94% COD**) showed elevated return/cancellation rates, with *Electronics* (₹155.64M revenue, 23.19% RTO) carrying the highest absolute revenue risk.
+  * *Recommendation:* Introduce prepaid checkout incentives, address/OTP verification on high-ticket Electronics orders, and proactive delivery tracking alerts.
+
+---
+
+## 4. Dashboard Preview
+![Executive Overview]
+![RFM & Category Breakdown]

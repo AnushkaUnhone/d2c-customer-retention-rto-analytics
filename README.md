@@ -46,17 +46,6 @@ This project analyzes **4,200 Indian retail & e-commerce orders** (₹264.27M to
 
 ---
 
-## How to Run
-1. Clone this repository:
-   ```bash
-   git clone https://github.com/AnushkaUnhone/d2c-customer-retention-rto-analytics.git
-   cd d2c-customer-retention-rto-analytics
-   ```
-2. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-3. Open `d2c_cleaning_and_rfm.ipynb` in Jupyter or VS Code and run all cells.
 
 ## 4. Dashboard Preview
 ![Executive Overview](images/dashboard_page1.png)
@@ -70,3 +59,18 @@ This project analyzes **4,200 Indian retail & e-commerce orders** (₹264.27M to
 * **Synthetic Data Distributions:** The 98.1% single-order rate and ~₹62.9k average order value reflect simulated dataset generation rather than live D2C industry benchmarks.
 * **RTO vs. Pre-Dispatch Cancellations:** The dataset tracks `is_rto` at the order level without separating user-initiated pre-shipment cancellations from courier delivery failures.
 * **Static Repeat Customer Metric:** Repeat Customer % (1.88%) is pre-aggregated at the customer level rather than dynamically recalculated across filtered date slices in Looker Studio.
+
+  ---
+
+ ## 6. How to Run
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/AnushkaUnhone/d2c-customer-retention-rto-analytics.git
+   cd d2c-customer-retention-rto-analytics
+   ```
+2. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. Open `d2c_cleaning_and_rfm.ipynb` in Jupyter or VS Code and run all cells to reproduce the segmentation and export the dashboard CSV (`data/d2cdashboard.csv`).
+4. SQL queries are in `d2c_retention_and_rto_queries.sql` (MySQL).

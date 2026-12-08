@@ -35,7 +35,6 @@ This project analyzes **4,200 Indian retail & e-commerce orders** (₹264.27M to
 ---
 
 ## 3. Key Findings & Business Recommendations
-## 3. Key Findings & Business Recommendations
 
 * **98.1% Single-Order Churn:** Out of 3,782 active customers, only **1.88% (71 buyers)** placed a repeat order (*44 Champions*, *19 At-Risk Repeaters*, *8 Loyal Customers*).
   * *Estimated Impact:* Lifting repeat customer rate from **1.88% to 3.00%** (~42 additional repeat orders at ₹62.9k AOV) would generate **~₹26.4 Lakhs (₹2.64M)** in incremental revenue.
@@ -45,6 +44,18 @@ This project analyzes **4,200 Indian retail & e-commerce orders** (₹264.27M to
   * *Recommendation:* Skip blanket prepaid discount incentives (which erode margin without solving the root cause). Instead, separate **pre-dispatch cancellations** from **courier RTOs** in order logs, enforce address/OTP verification on high-ticket *Electronics* orders, and audit courier partners in Tier-1 and Tier-3 hubs.
   * *Estimated Impact:* Reducing overall RTO by **2 percentage points** (from 22.81% to 20.81%, or ~84 orders) would recover **~₹52.8 Lakhs (₹5.28M)** in gross order value.
 
+---
+
+## How to Run
+1. Clone this repository:
+   ```bash
+   git clone <YOUR_GITHUB_REPO_URL>
+   cd <YOUR_REPO_FOLDER_NAME>
+
+2. Install the required Python libraries
+   pip install -r requirements.txt
+
+3. Open 01_d2c_cleaning_and_rfm.ipynb in Jupyter Notebook or VS Code and run all cells to reproduce the RFM segmentation and export the dashboard CSV.
 
 ## 4. Dashboard Preview
 ![Executive Overview](images/dashboard_page1.png)

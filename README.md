@@ -29,7 +29,7 @@ This project analyzes **4,200 Indian retail & e-commerce orders** (₹264.27M to
   
 > **Dataset Note** : This analysis uses a synthetic D2C e-commerce dataset of 4,200 orders (₹264.3M total revenue) generated to simulate multi-tier Indian retail operations. Because the data is synthetic, extreme patterns like a ~98.1% single-order rate and ~₹62.9k average order value reflect simulated distributions rather than live production benchmarks.
 
-> > **Why Frequency Scoring Was Omitted:** Because **98.12% of active customers (3,711 out of 3,782)** placed only a single order (leaving just **71 repeat buyers**), standard 1–5 Frequency quintiles collapse nearly the entire user base into a single bucket. Instead, customers were segmented using **Recency** and **Monetary** quartiles combined with behavioral order flags (separating *Cancelled Only* and *One-Time Discount Hunters* from *Champions*, *Loyal Customers*, and *At-Risk Repeaters*).
+> **Why Frequency Scoring Was Omitted:** Because **98.12% of active customers (3,711 out of 3,782)** placed only a single order (leaving just **71 repeat buyers**), standard 1–5 Frequency quintiles collapse nearly the entire user base into a single bucket. Instead, customers were segmented using **Recency** and **Monetary** quartiles combined with behavioral order flags (separating *Cancelled Only* and *One-Time Discount Hunters* from *Champions*, *Loyal Customers*, and *At-Risk Repeaters*).
 
 
 ---
@@ -47,16 +47,16 @@ This project analyzes **4,200 Indian retail & e-commerce orders** (₹264.27M to
 ---
 
 ## How to Run
-1. 1. Clone this repository:
+1. Clone this repository:
    ```bash
-   git clone https://github.com
+   git clone https://github.com/AnushkaUnhone/d2c-customer-retention-rto-analytics.git
    cd d2c-customer-retention-rto-analytics
-
-
-2. Install the required Python libraries
+   ```
+2. Install dependencies:
+   ```bash
    pip install -r requirements.txt
-
-3. Open d2c_cleaning_and_rfm.ipynb in Jupyter Notebook or VS Code and run all cells to reproduce the RFM segmentation and export the dashboard CSV.
+   ```
+3. Open `d2c_cleaning_and_rfm.ipynb` in Jupyter or VS Code and run all cells.
 
 ## 4. Dashboard Preview
 ![Executive Overview](images/dashboard_page1.png)
